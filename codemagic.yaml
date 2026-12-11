@@ -21,8 +21,10 @@ workflows:
             CODE_SIGN_IDENTITY=""
       - name: Package IPA
         script: |
+          APP_PATH="build/DerivedData/Build/Products/Release-iphoneos/Cinesubz.app"
+          ls -la "$APP_PATH"
           mkdir -p Payload
-          cp -r build/DerivedData/Build/Products/Release-iphoneos/Cinesubz.app Payload/
+          cp -r "$APP_PATH" Payload/
           zip -r Cinesubz-unsigned.ipa Payload
     artifacts:
       - Cinesubz-unsigned.ipa

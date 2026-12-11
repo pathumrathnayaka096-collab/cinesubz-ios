@@ -1,0 +1,28 @@
+workflows:
+  ios-ipa-build:
+    name: Build Cinesubz iOS IPA
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    scripts:
+      - name: Generate Xcode project with XcodeGen
+        script: |
+          brew install xcodegen
+          xcodegen generate
+      - name: Build unsigned iOS app
+        script: |
+          xcodebuild \
+            -project Cinesubz.xcodeproj \
+            -scheme Cinesubz \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build/DerivedData \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY=""
+      - name: Package IPA
+        script: |
+          mkdir -p Payload
+          cp -r build/DerivedData/Build/Products/Release-iphoneos/Cinesubz.app Payload/
+          zip -r Cinesubz-unsigned.ipa Payload
+    artifacts:
+      - Cinesubz-unsigned.ipa

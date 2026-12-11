@@ -1,0 +1,20 @@
+name: Cinesubz
+options:
+  bundleIdPrefix: com.example
+  deploymentTarget:
+    iOS: "15.0"
+targets:
+  Cinesubz:
+    type: application
+    platform: iOS
+    sources:
+      - path: Cinesubz
+        excludes:
+          - Info.plist
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.cinesubz
+        INFOPLIST_FILE: Cinesubz/Info.plist
+        TARGETED_DEVICE_FAMILY: "1,2"
+        CODE_SIGNING_ALLOWED: NO
+        CODE_SIGNING_REQUIRED: NO
